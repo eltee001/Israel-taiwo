@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Israel Taiwo John — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --ink: #1a1410;
+    --paper: #f5f0e8;
+    --warm: #c8a96e;
+    --accent: #7c4b2a;
+    --muted: #8a7d6b;
+    --line: #d8cfc0;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.5;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 3rem;
+    background: rgba(245,240,232,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav-mark {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+  }
+
+  .hero-left {
+    padding: 8rem 3rem 4rem 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-right: 1px solid var(--line);
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 0.2s;
+  }
+
+  .hero-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--warm);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-name {
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.3rem;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-title {
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: var(--muted);
+    margin-top: 1.2rem;
+    font-style: italic;
+    letter-spacing: 0.03em;
+  }
+
+  .hero-contact {
+    margin-top: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .hero-contact span {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  .hero-contact span strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .hero-right {
+    padding: 8rem 3rem 4rem 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 0.5s;
+  }
+
+  .hero-bio {
+    font-size: 1.25rem;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--ink);
+    max-width: 480px;
+  }
+
+  .hero-bio strong {
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .hero-tags {
+    margin-top: 2.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.8rem;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+
+  .tag:hover {
+    border-color: var(--warm);
+    color: var(--accent);
+    background: rgba(200,169,110,0.08);
+  }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: var(--line);
+    margin: 0 3rem;
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 6rem 3rem;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--warm);
+    margin-bottom: 3rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+    max-width: 120px;
+  }
+
+  /* EXPERIENCE */
+  .experience-grid {
+    display: grid;
+    gap: 3rem;
+  }
+
+  .exp-item {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 2rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .exp-item:last-child { border-bottom: none; }
+
+  .exp-meta {
+    padding-top: 0.2rem;
+  }
+
+  .exp-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: var(--warm);
+    margin-bottom: 0.4rem;
+  }
+
+  .exp-org {
+    font-size: 0.85rem;
+    color: var(--muted);
+    font-style: italic;
+    line-height: 1.4;
+  }
+
+  .exp-role {
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.8rem;
+    line-height: 1.2;
+  }
+
+  .exp-desc {
+    font-size: 1rem;
+    color: var(--muted);
+    line-height: 1.75;
+    font-weight: 300;
+  }
+
+  .exp-desc ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 0.6rem;
+  }
+
+  .exp-desc li {
+    padding-left: 1.2rem;
+    position: relative;
+    margin-bottom: 0.4rem;
+  }
+
+  .exp-desc li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--warm);
+    font-size: 0.8rem;
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .skill-card {
+    padding: 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .skill-card:hover {
+    border-color: var(--warm);
+    background: rgba(200,169,110,0.05);
+  }
+
+  .skill-card h3 {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.8rem;
+  }
+
+  .skill-card p {
+    font-size: 0.92rem;
+    color: var(--muted);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* LANGUAGES */
+  .lang-grid {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .lang-item {
+    text-align: center;
+    padding: 2rem 2.5rem;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    transition: all 0.2s;
+    min-width: 140px;
+  }
+
+  .lang-item:hover {
+    border-color: var(--warm);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(124,75,42,0.08);
+  }
+
+  .lang-name {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+
+  .lang-level {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--warm);
+  }
+
+  /* EDUCATION */
+  .edu-grid {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .edu-item {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .edu-item:last-child { border-bottom: none; }
+
+  .edu-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: var(--warm);
+    padding-top: 0.2rem;
+  }
+
+  .edu-degree {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+
+  .edu-school {
+    font-size: 0.9rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  /* CTA */
+  .cta-section {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 6rem 3rem;
+    text-align: center;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .cta-section h2 {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 300;
+    margin-bottom: 1rem;
+    font-style: italic;
+  }
+
+  .cta-section p {
+    color: rgba(245,240,232,0.6);
+    max-width: 480px;
+    margin: 0 auto 2.5rem;
+    font-size: 1rem;
+    font-weight: 300;
+  }
+
+  .cta-links {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .cta-link {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--warm);
+    text-decoration: none;
+    padding: 0.8rem 2rem;
+    border: 1px solid var(--warm);
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+
+  .cta-link:hover {
+    background: var(--warm);
+    color: var(--ink);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    color: rgba(245,240,232,0.3);
+    text-align: center;
+    padding: 1.5rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    border-top: 1px solid rgba(245,240,232,0.08);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.2rem; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { border-right: none; border-bottom: 1px solid var(--line); padding: 6rem 1.5rem 3rem; }
+    .hero-right { padding: 3rem 1.5rem; }
+    section { padding: 4rem 1.5rem; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .edu-item { grid-template-columns: 1fr; gap: 0.3rem; }
+    .divider { margin: 0 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-mark">Israel T. John</span>
+  <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="opacity:1; transform:none; padding-top:0;">
+  <div class="hero-left">
+    <div class="hero-label">Operations · Project Management · Community Development</div>
+    <h1 class="hero-name">Israel<br/><em>Taiwo John</em></h1>
+    <p class="hero-title">Ola — Building capacity in communities that matter</p>
+    <div class="hero-contact">
+      <span><strong>Email</strong> &nbsp;taiwoisrael581@gmail.com</span>
+      <span><strong>Phone</strong> &nbsp;08147935574</span>
+      <span><strong>Base</strong> &nbsp;Ibadan, Oyo State · Open to relocation</span>
+    </div>
+  </div>
+  <div class="hero-right">
+    <p class="hero-bio">
+      A <strong>multidisciplinary operations and project professional</strong> with 7+ years spanning funeral services, construction project management, education, and NGO work.<br/><br/>
+      Deeply committed to <strong>youth empowerment, psychosocial wellbeing, and sustainable development</strong> in underserved communities — with hands-on field experience in Northeast Nigeria's humanitarian landscape.
+    </p>
+    <div class="hero-tags">
+      <span class="tag">Operations Management</span>
+      <span class="tag">Project Coordination</span>
+      <span class="tag">Community Liaison</span>
+      <span class="tag">Admin & Outreach</span>
+      <span class="tag">Humanitarian Field Work</span>
+      <span class="tag">Stakeholder Engagement</span>
+      <span class="tag">IDP Programming</span>
+      <span class="tag">Data Collection</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Professional Experience</div>
+  <div class="experience-grid">
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-period">2025 – Present</div>
+        <div class="exp-org">OFALD, Nigeria</div>
+      </div>
+      <div>
+        <div class="exp-role">Admin & Outreach Volunteer</div>
+        <div class="exp-desc">
+          <ul>
+            <li>Supporting administrative operations and outreach coordination for organisational programmes</li>
+            <li>Maintaining records, correspondence, and stakeholder communications</li>
+            <li>Contributing to community engagement and beneficiary outreach initiatives</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-period">2024 – 2025</div>
+        <div class="exp-org">C.A.C. High School & NGO Field Work, Jimeta, Adamawa State</div>
+      </div>
+      <div>
+        <div class="exp-role">NYSC — Teacher & Community Liaison</div>
+        <div class="exp-desc">
+          <ul>
+            <li>Served as teacher and community liaison, fostering relationships between school and the wider Jimeta community</li>
+            <li>Participated in IDP food/relief distributions and community health events with local NGOs</li>
+            <li>Developed functional proficiency in Hausa, enabling direct communication with beneficiaries</li>
+            <li>Acquired deep familiarity with the humanitarian context and community dynamics of Northeast Nigeria</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-period">2024</div>
+        <div class="exp-org">The Hub, Nigeria</div>
+      </div>
+      <div>
+        <div class="exp-role">Coordinator / Facilitator</div>
+        <div class="exp-desc">
+          <ul>
+            <li>Coordinated programme activities and facilitated sessions for participants</li>
+            <li>Managed scheduling, logistics, and participant engagement across programme cycles</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-period">2021 – 2023</div>
+        <div class="exp-org">Giltech Ltd (Fintech), Nigeria</div>
+      </div>
+      <div>
+        <div class="exp-role">Assistant Project Manager</div>
+        <div class="exp-desc">
+          <ul>
+            <li>Supported project planning, scheduling, and execution across fintech product and operational projects</li>
+            <li>Coordinated cross-functional teams, vendors, and internal stakeholders to meet project milestones</li>
+            <li>Monitored project progress, flagged risks, and maintained documentation</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-period">2017 – 2018</div>
+        <div class="exp-org">RS Funeral Homes, Nigeria</div>
+      </div>
+      <div>
+        <div class="exp-role">Director of Operations</div>
+        <div class="exp-desc">
+          <ul>
+            <li>Oversaw day-to-day operational activities across the organisation</li>
+            <li>Managed staff coordination, service delivery logistics, and client relations</li>
+            <li>Maintained operational standards and ensured smooth administrative functioning</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Core Competencies</div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <h3>Operations & Administration</h3>
+      <p>Scheduling, logistics coordination, records management, workflow optimisation, vendor management</p>
+    </div>
+    <div class="skill-card">
+      <h3>Project Management</h3>
+      <p>Project planning, stakeholder management, risk identification, milestone tracking, WBS & Gantt charts</p>
+    </div>
+    <div class="skill-card">
+      <h3>Community & Field Work</h3>
+      <p>Community liaison, IDP programme support, beneficiary engagement, field data collection, outreach facilitation</p>
+    </div>
+    <div class="skill-card">
+      <h3>Communication & Facilitation</h3>
+      <p>Training facilitation, report writing, stakeholder correspondence, cross-cultural communication</p>
+    </div>
+    <div class="skill-card">
+      <h3>Data & Research</h3>
+      <p>Data collection, basic data analysis, Google Sheets, structured reporting, M&E support</p>
+    </div>
+    <div class="skill-card">
+      <h3>People & Coordination</h3>
+      <p>Team coordination, youth engagement, volunteer management, programme coordination</p>
+    </div>
+  </div>
+
+  <div style="margin-top: 3rem;">
+    <div class="section-label">Languages</div>
+    <div class="lang-grid">
+      <div class="lang-item">
+        <div class="lang-name">English</div>
+        <div class="lang-level">Fluent · Professional</div>
+      </div>
+      <div class="lang-item">
+        <div class="lang-name">Yoruba</div>
+        <div class="lang-level">Native</div>
+      </div>
+      <div class="lang-item">
+        <div class="lang-name">Hausa</div>
+        <div class="lang-level">Functional · Field-acquired</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">Education</div>
+  <div class="edu-grid">
+    <div class="edu-item">
+      <div class="edu-year">2023</div>
+      <div>
+        <div class="edu-degree">B.Sc. Sociology</div>
+        <div class="edu-school">University of Ilorin, Kwara State</div>
+      </div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-year">2017</div>
+      <div>
+        <div class="edu-degree">NCE — Music & Special Education</div>
+        <div class="edu-school">Federal College of Education (SP), Oyo</div>
+      </div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-year">In Progress</div>
+      <div>
+        <div class="edu-degree">Google Project Management Certificate</div>
+        <div class="edu-school">Coursera (Google) — covering Project Life Cycle, Charter, Stakeholder Analysis, Risk Management, WBS & Gantt</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <h2>Open to opportunities.</h2>
+  <p>Available for NGO/humanitarian, operations, admin, and graduate trainee roles across Nigeria — with a particular interest in Northeast Nigeria.</p>
+  <div class="cta-links">
+    <a class="cta-link" href="mailto:taiwoisrael581@gmail.com">Email Me</a>
+    <a class="cta-link" href="tel:+2348147935574">Call / WhatsApp</a>
+  </div>
+</section>
+
+<footer>
+  © 2026 Israel Taiwo John · Ibadan, Nigeria
+</footer>
+
+<script>
+  // Scroll reveal
+  const sections = document.querySelectorAll('section:not(.hero):not(.cta-section)');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
